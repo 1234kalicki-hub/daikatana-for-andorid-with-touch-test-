@@ -19,8 +19,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle Wrapper
-        uses: gradle/actions/wrapper-action@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
 
@@ -520,31 +520,20 @@ jobs:
               private void refreshPathStatus() {
                   String[] files = dataDir.list();
                   int count = (files != null) ? files.length : 0;
-                  tvPathStatus.setText("App data folder:
-" + dataDir.getAbsolutePath() + "
-Files in folder: " + count);
+                  tvPathStatus.setText("App data folder:\n" + dataDir.getAbsolutePath() + "\nFiles in folder: " + count);
               }
 
               private void loadCfg() {
                   if (!cfgFile.exists()) {
-                      String defaultCfg = "// Daikatana 1.3 Android Optimized Config
-"
-                              + "set gl_shadows "0"
-"
-                              + "set cl_particles "1"
-"
-                              + "set r_mode "-1"
-"
-                              + "set r_customwidth "960"
-"
-                              + "set r_customheight "540"
-"
-                              + "set vid_fullscreen "1"
-"
-                              + "set snd_khz "22"
-"
-                              + "set sensitivity "5.0"
-";
+                      String defaultCfg = "// Daikatana 1.3 Android Optimized Config\n"
+                              + "set gl_shadows \"0\"\n"
+                              + "set cl_particles \"1\"\n"
+                              + "set r_mode \"-1\"\n"
+                              + "set r_customwidth \"960\"\n"
+                              + "set r_customheight \"540\"\n"
+                              + "set vid_fullscreen \"1\"\n"
+                              + "set snd_khz \"22\"\n"
+                              + "set sensitivity \"5.0\"\n";
                       etCfgEditor.setText(defaultCfg);
                       saveCfg();
                       return;
@@ -904,7 +893,7 @@ Files in folder: " + count);
           EOF
 
       - name: Build Android APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload Daikatana APK Artifact
         uses: actions/upload-artifact@v4
